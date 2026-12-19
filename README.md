@@ -27,14 +27,18 @@ SQL (DuckDB), Python (to run the queries and load the CSVs).
 | reviews | One review row linked to an order (not strictly one per order, see findings) |
 
 ## Key findings so far
-- **Order outcomes:** 96,478 of 99,441 orders (97.0%) were delivered. 625 were canceled and 609 unavailable, so revenue analysis will use delivered orders only.
-- **Reviews are not one per order:** 99,224 review rows, 98,410 unique review IDs and 98,673 unique orders. Some orders have several review rows, so reviews must be reduced to one row per order before joining, or counts get inflated.
-- **Few returning customers:** 99,441 customer IDs map to 96,096 real people, so at most about 3% of orders come from returning customers.
+- **Order outcomes:** 96,478 of 99,441 orders (97.0%) were delivered. 625 were canceled and 609 unavailable, so revenue analysis uses delivered orders only.
+- **Reviews are not one per order:** 99,224 review rows, 98,410 unique review IDs and 98,673 unique orders. Some orders have 2 or 3 review rows, so reviews must be reduced to one row per order before joining, or counts get inflated.
+- **768 orders (0.8%) have no review.**
+- **Few returning customers:** 2,997 of 96,096 real people (3.1%) ordered more than once.
+- **Revenue grew strongly through 2017 and then plateaued:** monthly item revenue rose from about 112K (Jan 2017) to about 988K (Nov 2017, a one-month spike) and stayed between about 826K and 978K per month through Aug 2018.
+- **Data limits:** 2016 has almost no data (Nov 2016 is missing) and the data ends in Aug 2018, so trend analysis uses Jan 2017 to Aug 2018.
+- **Revenue definition:** SUM of item price, excluding freight, for delivered orders only.
 
 ## Planned analysis
 - [x] Explore tables and check data quality
 - [x] Orders by status
-- [ ] Monthly revenue and growth
+- [x] Monthly revenue and growth
 - [ ] Top categories
 - [ ] Seller concentration
 - [ ] Delivery performance vs. promise
