@@ -2,7 +2,7 @@
 
 SQL analysis of ~100K orders from the Olist Brazilian e-commerce marketplace, answering business questions about revenue, delivery, sellers and customers.
 
-**Status:** In progress (started 19 Dec 2026). Updated after each working day.
+**Status:** In progress (started 19 Dec 2026). Updated after each working day. Last update: Day 3.
 
 ## Dataset
 [Olist Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) on Kaggle. 9 related tables (orders, items, payments, customers, sellers, products, reviews, geolocation, category translation). Raw data is not stored in this repo.
@@ -39,6 +39,7 @@ SQL (DuckDB), Python (to run the queries and load the CSVs).
 - [x] Explore tables and check data quality
 - [x] Orders by status
 - [x] Monthly revenue and growth
+- [ ] Reduce reviews to one row per order
 - [ ] Top categories
 - [ ] Seller concentration
 - [ ] Delivery performance vs. promise
@@ -50,3 +51,4 @@ SQL (DuckDB), Python (to run the queries and load the CSVs).
 - `queries/00_setup.py`: loads the CSVs into DuckDB tables
 - `queries/01_explore.sql`: table exploration and total order count
 - `queries/02_order_status.sql`: orders by status, review and customer checks
+- `queries/03_revenue.sql`: repeat buyers, reviews check and monthly revenue
